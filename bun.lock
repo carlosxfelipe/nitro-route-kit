@@ -9,6 +9,7 @@
         "nitro-ui-cli": "0.7.0",
         "nitro-ui-core": "0.7.0",
         "nitro-ui-glass": "0.7.0",
+        "nitro-ui-material-symbols": "0.7.0",
         "nitro-ui-navigation": "0.7.0",
         "nitro-ui-renderer": "0.7.0",
         "react": "19.3.0",
@@ -21,6 +22,8 @@
   },
   "packages": {
     "@isaacs/nonrecursive-glob-match": ["@isaacs/nonrecursive-glob-match@1.1.10", "", {}, "sha512-pQMvZGBgtTvvolXXMI9LP5wlvBWgSXYV9tsjn46E7oh6+LSm+xKCLwBEGblk6XUlyjcbKd1m4khoIwaiMCXs+w=="],
+
+    "@material-symbols/svg-400": ["@material-symbols/svg-400@0.50.0", "", {}, "sha512-P0ELoXdhLrTo9jK789a334ejHxuwQwdfseR9V6vo3ogDBh5KTHw/GLLI/f5lngMZ/fyn2zQux6jGOEgnkV39Jw=="],
 
     "@oxc-project/types": ["@oxc-project/types@0.161.0", "", {}, "sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg=="],
 
@@ -271,6 +274,8 @@
     "nitro-ui-layout": ["nitro-ui-layout@0.7.0", "", {}, "sha512-VRG/O7TruthZWvmas1WGpwMVYsj5IS89ui2pGhfxEwcC12qwRxvzBmy2kTV6BnidAWoSFdIc0gssofKHp7ikkg=="],
 
     "nitro-ui-layout-starlight": ["nitro-ui-layout-starlight@0.7.0", "", { "dependencies": { "nitro-ui-layout": "0.7.0" } }, "sha512-klKPteZAh1pNunPVaUmOTmVk5r5Lyoz0b/FN295iqrLIXt0sQyrrjWiTiNXL5fxkrb6TlQ9bT/KZ1IBgbBk9xg=="],
+
+    "nitro-ui-material-symbols": ["nitro-ui-material-symbols@0.7.0", "", { "dependencies": { "@material-symbols/svg-400": "0.50.0", "oxc-walker": "^1.1.1", "rolldown": "1.4.0" }, "peerDependencies": { "@material-symbols/svg-100": ">=0.50.0", "@material-symbols/svg-200": ">=0.50.0", "@material-symbols/svg-300": ">=0.50.0", "@material-symbols/svg-500": ">=0.50.0", "@material-symbols/svg-600": ">=0.50.0", "@material-symbols/svg-700": ">=0.50.0", "nitro-ui-renderer": ">=0.5.0" }, "optionalPeers": ["@material-symbols/svg-100", "@material-symbols/svg-200", "@material-symbols/svg-300", "@material-symbols/svg-500", "@material-symbols/svg-600", "@material-symbols/svg-700"] }, "sha512-dsUfXaQCnpE0ct7i/4lhiyqL38Y1ki/sjbMYk0ycVhK+wW6YDBFjSTqxeQBxgYkOJyMRbFnmvkguHWGJMq+4yw=="],
 
     "nitro-ui-navigation": ["nitro-ui-navigation@0.7.0", "", { "dependencies": { "@react-navigation/core": "7.24.0", "@react-navigation/routers": "7.6.5", "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8", "nitro-ui-renderer": "0.7.0", "react": "19.3.0" } }, "sha512-xhnW982NX1T9KB7BDW8GcAA6Z+CyeNIQfyukC5omsN0Nao/ZsubPVBCPoGNP5K+rJ7YXO7l2S0GbN8bqkUXHfw=="],
 

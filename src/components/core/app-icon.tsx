@@ -1,4 +1,5 @@
 import {
+  type ColorValue,
   Image,
   type ImageProps,
   type ImageStyleProps,
@@ -30,7 +31,10 @@ const ICON_SOURCES = {
   "palette-outline": { materialSymbol: "palette" },
   close: { materialSymbol: "close" },
   magnify: { materialSymbol: "search" },
+  "chevron-left": { materialSymbol: "chevron_left" },
   "chevron-right": { materialSymbol: "chevron_right" },
+  "menu-up": { materialSymbol: "arrow_drop_up" },
+  "menu-down": { materialSymbol: "arrow_drop_down" },
   "creation-outline": { materialSymbol: "wand_stars" },
   "inbox-outline": { materialSymbol: "inbox" },
   at: { materialSymbol: "alternate_email" },
@@ -60,7 +64,7 @@ export type AppIconName = keyof typeof ICON_SOURCES;
 export interface AppIconProps {
   name: AppIconName;
   size?: number;
-  color?: string;
+  color?: ColorValue;
   layout?: ImageProps["layout"];
   style?: ImageStyleProps;
   testID?: string;
@@ -80,7 +84,7 @@ export function AppIcon({
       resizeMode="contain"
       layout={{ width: size, height: size, ...layout }}
       style={{
-        ...(color ? { tintColor: color } : undefined),
+        ...(color !== undefined ? { tintColor: color } : undefined),
         ...style,
       }}
     />

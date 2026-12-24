@@ -1,29 +1,33 @@
-import { useMemo } from "react";
 import { Platform } from "nitro-ui-core";
-import { isLiquidGlassSupported, LiquidGlassView } from "nitro-ui-glass";
-import { Linking } from "nitro-links";
 import {
   createBottomTabNavigator,
+  createStackNavigator,
   NavigationContainer,
 } from "nitro-ui-navigation";
-import {
-  Image,
-  TapGestureRecognizer,
-  Text,
-  useColorScheme,
-  View,
-} from "nitro-ui-renderer";
+import { Image, Text, useColorScheme, View } from "nitro-ui-renderer";
 import exploreIcon from "./assets/icons/explore.svg";
 import homeIcon from "./assets/icons/home.svg";
 import profileIcon from "./assets/icons/profile.svg";
 import logo from "./assets/logo.svg";
+import { ExploreScreen } from "./screens/explore-screen";
 import { ProfileScreen } from "./screens/profile-screen";
 
 const Tab = createBottomTabNavigator();
-// Android and iOS before 26 have no glass, so buttons get a plain background there.
-const buttonBackground = isLiquidGlassSupported
-  ? undefined
-  : "rgba(120, 120, 128, 0.16)";
+const ExploreStackNavigator = createStackNavigator<{
+  ExploreMain: undefined;
+}>();
+
+function ExploreStack() {
+  return (
+    <ExploreStackNavigator.Navigator>
+      <ExploreStackNavigator.Screen
+        name="ExploreMain"
+        component={ExploreScreen}
+        options={{ title: "Explore" }}
+      />
+    </ExploreStackNavigator.Navigator>
+  );
+}
 
 function HomeScreen() {
   const colorScheme = useColorScheme();
@@ -53,38 +57,6 @@ function HomeScreen() {
   );
 }
 
-function ExploreScreen() {
-  const colorScheme = useColorScheme();
-  const openDocs = useMemo(() => {
-    const gesture = new TapGestureRecognizer();
-    gesture.onTap = () => {
-      Linking.openURL("https://nitro-ui.com").catch(console.error);
-    };
-    return [gesture];
-  }, []);
-  return (
-    <View layout={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <Text color={0x666666ff} numberOfLines={1} iosRenderer="core-text">
-        Add screens in src/App.tsx.
-      </Text>
-      <LiquidGlassView
-        interactive
-        style={{ cornerRadius: 22, background: buttonBackground }}
-        layout={{ marginTop: 16, paddingVertical: 12, paddingHorizontal: 20 }}
-        gestureRecognizers={openDocs}
-      >
-        <Text
-          color={colorScheme === "dark" ? "white" : "black"}
-          numberOfLines={1}
-          iosRenderer="core-text"
-        >
-          Read the docs
-        </Text>
-      </LiquidGlassView>
-    </View>
-  );
-}
-
 export function App() {
   return (
     <NavigationContainer>
@@ -101,7 +73,7 @@ export function App() {
         />
         <Tab.Screen
           name="Explore"
-          component={ExploreScreen}
+          component={ExploreStack}
           options={{
             tabBarIcon: Platform.select({
               ios: { sfSymbol: "safari" },

@@ -1,3 +1,6 @@
 {
-  "name": "NitroRouteKit"
+  "name": "NitroRouteKit",
+  "bundler": {
+    "plugins": ["nitro-ui-material-symbols/bundler"]
+  }
 }
