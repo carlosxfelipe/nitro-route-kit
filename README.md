@@ -6,7 +6,15 @@
 
 Mobile starter kit built with [NitroUI](https://nitro-ui.com) (native iOS and Android with React, TypeScript, and Nitro).
 
-Repository: [https://github.com/carlosxfelipe/nitro-route-kit](https://github.com/carlosxfelipe/nitro-route-kit)
+## Preview
+
+### Light Mode
+
+![Nitro Route Kit — Light Mode (Home, Explore, Profile)](preview/screens-light.png)
+
+### Dark Mode
+
+![Nitro Route Kit — Dark Mode (Home, Explore, Profile)](preview/screens-dark.png)
 
 ## Clone
 
