@@ -1,5 +1,6 @@
 {
   "name": "nitroroutekit",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -10,6 +11,7 @@
     "start": "nitro-ui start",
     "ios": "nitro-ui ios",
     "android": "nitro-ui android",
+    "build:android": "nitro-ui android --build-only --release && bun -e 'const fs=require(\"node:fs\");const pkg=require(\"./package.json\");const meta=require(\"./.nitro/android/apks/release.json\");fs.mkdirSync(\"apk\",{recursive:true});const out=`apk/${pkg.name}-v${pkg.version}.apk`;fs.copyFileSync(meta.elements[0].outputFile,out);console.log(\"APK:\",out)'",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
