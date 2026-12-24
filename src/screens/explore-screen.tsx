@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { ScrollView, ScrollViewContent, Text, View } from "nitro-ui-renderer";
 
 import { AppButton } from "../components/core";
+import { ColaFizzCard } from "../components/cola-fizz-card";
+import { GeometricShapes } from "../components/geometric-shapes";
 import { testIds } from "../constants";
 import { useAppTheme } from "../theme";
 
@@ -125,6 +127,14 @@ export function ExploreScreen() {
             onPress={() => {}}
             testID={testIds.explore.fullWidthButton}
           />
+
+          <View layout={{ height: 24 }} />
+          <SectionTitle title="Geometric Shapes" />
+          <GeometricShapes />
+
+          <View layout={{ height: 24 }} />
+          <SectionTitle title="Cola Fizz" />
+          <ColaFizzCard />
         </ScrollViewContent>
       </ScrollView>
     </View>
