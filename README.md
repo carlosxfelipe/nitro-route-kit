@@ -47,6 +47,9 @@ bun run android -- --build-only --release
 ## Notes
 
 - Unlike React Native / Expo, NitroUI does not include a built-in wrapper for the native iOS `UISwitch` component. `AppSwitch` is built using NitroUI `View` and native `view.animate` (the same cross-platform implementation on iOS and Android), unless you expose a custom local native Nitro module.
+- **Android tab bar & stack header theming:**
+  - `Tab.Navigator` in `src/App.tsx` sets Android-only `screenOptions` (`tabBarBackgroundColor`, `tabBarActiveTintColor`, `tabBarInactiveTintColor`, `tabBarActiveIndicatorColor`) to replace Material 3's default purple tones with the app's surface and blue accent colors (keeping iOS Liquid Glass untouched).
+  - `ExploreStack` passes `headerTintColor` on Android (`colors.onSurface`) so stack titles stay legible in dark mode, and `android/app/src/main/res/values/styles.xml` + `values-night/styles.xml` set `android:colorBackground` (`#FFFFFF` / `#000000`) and `android:textColorPrimary` (`#000000` / `#FFFFFF`) so the native header matches the app background.
 
 ## License
 

@@ -4,13 +4,14 @@ import {
   createStackNavigator,
   NavigationContainer,
 } from "nitro-ui-navigation";
-import { Image, Text, useColorScheme, View } from "nitro-ui-renderer";
+import { Image, Text, View } from "nitro-ui-renderer";
 import exploreIcon from "./assets/icons/explore.svg";
 import homeIcon from "./assets/icons/home.svg";
 import profileIcon from "./assets/icons/profile.svg";
 import logo from "./assets/logo.svg";
 import { ExploreScreen } from "./screens/explore-screen";
 import { ProfileScreen } from "./screens/profile-screen";
+import { useAppTheme } from "./theme";
 
 const Tab = createBottomTabNavigator();
 const ExploreStackNavigator = createStackNavigator<{
@@ -18,35 +19,45 @@ const ExploreStackNavigator = createStackNavigator<{
 }>();
 
 function ExploreStack() {
+  const { colors } = useAppTheme();
   return (
     <ExploreStackNavigator.Navigator>
       <ExploreStackNavigator.Screen
         name="ExploreMain"
         component={ExploreScreen}
-        options={{ title: "Explore" }}
+        options={{
+          title: "Explore",
+          headerTintColor: Platform.select({
+            ios: undefined,
+            android: colors.onSurface,
+          }),
+        }}
       />
     </ExploreStackNavigator.Navigator>
   );
 }
 
 function HomeScreen() {
-  const colorScheme = useColorScheme();
+  const { colors } = useAppTheme();
   return (
-    <View layout={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+    <View
+      layout={{ flex: 1, justifyContent: "center", alignItems: "center" }}
+      style={{ background: colors.surface }}
+    >
       <Image
         image={logo}
         layout={{ width: 176, height: 80, marginBottom: 16 }}
       />
       <Text
         fontSize={28}
-        color={colorScheme === "dark" ? "white" : "black"}
+        color={colors.onSurface}
         numberOfLines={1}
         iosRenderer="core-text"
       >
         NitroUI
       </Text>
       <Text
-        color={0x666666ff}
+        color={colors.onSurfaceVariant}
         layout={{ marginTop: 8 }}
         numberOfLines={1}
         iosRenderer="core-text"
@@ -58,9 +69,21 @@ function HomeScreen() {
 }
 
 export function App() {
+  const { colors } = useAppTheme();
+
   return (
     <NavigationContainer>
-      <Tab.Navigator>
+      <Tab.Navigator
+        screenOptions={Platform.select({
+          ios: undefined,
+          android: {
+            tabBarActiveTintColor: colors.primary,
+            tabBarInactiveTintColor: colors.onSurfaceVariant,
+            tabBarBackgroundColor: colors.surface,
+            tabBarActiveIndicatorColor: colors.primaryContainer,
+          },
+        })}
+      >
         <Tab.Screen
           name="Home"
           component={HomeScreen}
