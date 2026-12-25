@@ -58,6 +58,7 @@ bun run android -- --build-only --release
 - **Android tab bar & stack header theming:**
   - `Tab.Navigator` in `src/App.tsx` sets Android-only `screenOptions` (`tabBarBackgroundColor`, `tabBarActiveTintColor`, `tabBarInactiveTintColor`, `tabBarActiveIndicatorColor`) to replace Material 3's default purple tones with the app's surface and blue accent colors (keeping iOS Liquid Glass untouched).
   - `ExploreStack` passes `headerTintColor` on Android (`colors.onSurface`) so stack titles stay legible in dark mode, and `android/app/src/main/res/values/styles.xml` + `values-night/styles.xml` set `android:colorBackground` (`#FFFFFF` / `#000000`) and `android:textColorPrimary` (`#000000` / `#FFFFFF`) so the native header matches the app background.
+- **iOS stack header large titles (`nitro-ui-navigation`):** `ExploreStack` uses iOS's native `UINavigationController` bar (`headerTintColor: undefined`) with `ScrollView` `contentInsetAdjustmentBehavior="automatic"` so content scrolls behind the translucent/glass header, but `nitro-ui-navigation` (`0.7.0`) does not expose a `largeTitle` / `prefersLargeTitles` option in `StackNavigationOptions` yet, so collapsible large titles are not available without upstream support in `nitro-ui-navigation`.
 
 ## License
 
